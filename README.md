@@ -1,4 +1,4 @@
-# Retail Data Platform
+﻿# Retail Data Platform
 A pipeline from a PostgreSQL source (Supabase, schema shop) into a warehouse, transformed with dbt into a star schema.
 ## Approach
 Extract and load is done in Python (pandas and SQLAlchemy). This gives direct control over watermarks, chunked reads, retries and logging.
@@ -85,7 +85,7 @@ erDiagram
 
 Create the warehouse tables (WSL):
 
-    psql -h localhost -U dw_user -d retail_dw -f sql/warehouse_ddl.sql
+    psql -h localhost -p 5433 -U dw_user -d retail_dw -f sql/warehouse_ddl.sql
 
 ## How to run
 
