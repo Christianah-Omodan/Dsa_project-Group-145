@@ -28,4 +28,4 @@ if __name__ == "__main__":
     for table in TABLES:
         extract_table(table)
 
-    print("Extraction complete.")
+    print("Extraction complete.") 
