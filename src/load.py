@@ -1,3 +1,6 @@
+from logger import logger
+
+
 import pandas as pd
 
 from db import engine as source_engine
@@ -31,3 +34,7 @@ for table in tables:
     )
 
     print(f"{table}: {len(df)} rows loaded") 
+
+
+    logger.info(f"{table}: {len(df)} rows loaded")
+print(f"{table}: {len(df)} rows loaded")
