@@ -1,0 +1,34 @@
+version: 2
+sources:
+  - name: staging
+    description: "Raw copies of the shop source tables, loaded by the Python pipeline"
+    schema: staging
+    tables:
+      - name: categories
+        columns:
+          - name: category_id
+            tests: [unique, not_null]
+      - name: customers
+        columns:
+          - name: customer_id
+            tests: [unique, not_null]
+      - name: addresses
+        columns:
+          - name: address_id
+            tests: [unique, not_null]
+      - name: products
+        columns:
+          - name: product_id
+            tests: [unique, not_null]
+      - name: orders
+        columns:
+          - name: order_id
+            tests: [unique, not_null]
+      - name: order_items
+        columns:
+          - name: order_item_id
+            tests: [unique, not_null]
+      - name: payments
+        columns:
+          - name: payment_id
+            tests: [unique, not_null]
