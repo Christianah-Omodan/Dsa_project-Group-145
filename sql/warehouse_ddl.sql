@@ -4,11 +4,27 @@
 -- Analytics tables are materialized by dbt, not created here.
 CREATE SCHEMA IF NOT EXISTS staging;
 CREATE SCHEMA IF NOT EXISTS analytics;
-CREATE TABLE IF NOT EXISTS staging._etl_watermark (
+
+
+CREATE TABLE IF NOT EXISTS staging.etl_watermark (
     table_name      text PRIMARY KEY,
     last_updated_at timestamptz NOT NULL,
     last_run_at     timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS staging.pipeline_run_log (
+    run_id      serial PRIMARY KEY,
+    table_name  text,
+    load_type   text,
+    started_at  timestamptz,
+    finished_at timestamptz,
+    rows_read   int,
+    rows_loaded int,
+    status      text,
+    error       text
+);
+
+
 CREATE TABLE IF NOT EXISTS staging.categories (
     category_id   int PRIMARY KEY,
     category_name text,
