@@ -1,3 +1,5 @@
+import time
+
 import pandas as pd
 from sqlalchemy import text
 
@@ -56,8 +58,23 @@ def update_watermark(table_name, updated_at):
             }
         )
 
-
 for table in TABLES:
+
+    for attempt in range(3):
+
+        try: 
+            break
+         except Exception as e:
+
+            logger.error(
+                f"{table}: attempt {attempt + 1} failed - {e}"
+            )
+
+            print(
+                f"{table}: retry {attempt + 1}"
+            )
+
+            time.sleep(5)
 
     watermark = get_watermark(table)
 
