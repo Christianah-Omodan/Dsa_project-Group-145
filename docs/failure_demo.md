@@ -15,3 +15,6 @@
 2. Ran `python src\main.py` again.
 3. All 7 tables loaded successfully and `pipeline_run_log` shows status `success`.
 4. Duplicate checks passed (row counts equal distinct IDs).
+
+
+  
