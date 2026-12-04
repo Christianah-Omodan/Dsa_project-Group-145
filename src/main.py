@@ -19,3 +19,13 @@ for table, pk in INCREMENTAL_TABLES.items():
 
 logger.info("===== PIPELINE END =====")
 print("Pipeline finished. Check logs/ for details.")
+
+
+INCREMENTAL_TABLES = {
+    "customers": "customer_id",
+    "addresses": "address_id",
+    "orders": "order_id",
+    "order_items": "order_item_id",
+    "payments": "payment_id",
+}
+
