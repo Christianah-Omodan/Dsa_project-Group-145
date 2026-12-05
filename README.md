@@ -1,4 +1,4 @@
-﻿# Retail Data Platform
+# Retail Data Platform
 A pipeline from a PostgreSQL source (Supabase, schema shop) into a warehouse, transformed with dbt into a star schema.
 ## Approach
 Extract and load is done in Python (pandas and SQLAlchemy). This gives direct control over watermarks, chunked reads, retries and logging.
@@ -23,9 +23,10 @@ erDiagram
         text phone
         date signup_date
         boolean is_active
+        boolean has_duplicate_email
         text city
         text state
-        text region "from seed"
+        text region "from seed state_region"
         text country
     }
     DIM_PRODUCT {
@@ -33,6 +34,7 @@ erDiagram
         bigint product_id "natural key"
         text sku
         text product_name
+        int category_id
         text category_name
         numeric unit_price
         numeric cost_price
@@ -58,6 +60,7 @@ erDiagram
         int quantity
         numeric unit_price
         numeric discount_pct
+        boolean has_valid_quantity
         numeric gross_amount
         numeric discount_amount
         numeric net_amount
@@ -71,8 +74,10 @@ erDiagram
         int payment_date_key FK
         text payment_method
         text payment_status
+        boolean is_successful
         numeric amount
         text transaction_ref
+        timestamptz updated_at
     }
 ```
 
