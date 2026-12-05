@@ -19,7 +19,7 @@ with joined as (
     from {{ ref('stg_order_items') }} i
     join {{ ref('stg_orders') }} o on o.order_id = i.order_id
     {% if is_incremental() %}
-    where greatest(i.updated_at, o.updated_at) > (select max(updated_at) from {{ this }})
+    where greatest(i.updated_at, o.updated_at) > (select max(updated_at) from {{ this }} where updated_at <= now())
     {% endif %}
 )
 select
