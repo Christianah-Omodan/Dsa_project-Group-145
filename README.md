@@ -120,6 +120,11 @@ pip install -r requirements.txt
 pip install dbt-postgres
 ```
 
+**Notes:**
+
+- Use Python 3.12. Newer versions (3.15) are not supported by dbt yet.
+- If `psql` is not installed, open `sql/warehouse_ddl.sql` in pgAdmin's Query Tool and run it there.
+
 3. Copy `.env.example` to `.env` and fill in the source and warehouse values. Never commit `.env`.
 
 ```powershell
