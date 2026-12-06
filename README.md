@@ -184,3 +184,11 @@ dbt_project/     dbt models (staging and marts), seed and tests
 docs/            ERD, data quality report, failure demo, screenshots
 logs/            run logs (git-ignored)
 ```
+
+
+
+## dbt tests
+
+All 42 dbt tests pass.
+
+![dbt tests passed](docs/screenshots/dbt_tests_passed.png)
