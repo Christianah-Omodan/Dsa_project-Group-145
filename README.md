@@ -197,3 +197,18 @@ logs/            run logs (git-ignored)
 All 42 dbt tests pass.
 
 ![dbt tests passed](docs/screenshots/dbt_tests_passed.png)
+
+
+
+
+
+## Team contributions
+Retail Data Platform - Group 145
+
+Submitted by: Omodan Oluwakemisola Christianah.
+
+
+| Name | Contribution |
+|------|--------------|
+| Omodan Oluwakemisola Christianah | Project setup, connection to the source, data exploration. Full-load extract and load into staging (Python). Incremental loading, chunked reads, logging, run records, retries, failure demo. SQL analysis (5 queries) and Data Quality Report. README, fresh-clone test, demo preparation. |
+| Philip Moses Udofia | Warehouse model and ERD, staging and production tables. dbt sources, staging models, dimensions. Fact tables, incremental model, tests. |
